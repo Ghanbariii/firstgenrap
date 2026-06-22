@@ -6,6 +6,7 @@ import { FiSun, FiMoon } from "react-icons/fi";
 const links = [
   { to: "/", label: "خانه" },
   { to: "/chart", label: "چارت" },
+  { to: "/artists", label: "آرتیست‌ها" },
   { to: "/articles", label: "اخبار" },
   { to: "/about", label: "درباره ما" },
 ];

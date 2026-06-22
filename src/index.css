@@ -7,7 +7,7 @@ html {
 }
 
 body {
-  font-family: 'Peyda', 'Vazirmatn', sans-serif;
+  font-family: 'Peyda','Vazirmatn', sans-serif;
 }
 
 :focus-visible {
@@ -29,11 +29,9 @@ html:not(.dark) :focus-visible {
 /* caution-tape divider — dark mode */
 .tape-divider {
   height: 6px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #FFD23F 0 10px,
-    #0B0B0D 10px 20px
-  );
+  background: repeating-linear-gradient(-45deg,
+      #FFD23F 0 10px,
+      #0B0B0D 10px 20px);
 }
 
 /* light mode: solid red line */
@@ -48,16 +46,22 @@ html:not(.dark) .tape-divider {
   color: transparent;
 }
 
-/* outlined numeral — light */
+/* outlined numeral — light (رنگ تیره‌تر شد تا مستقل از پس‌زمینه‌ی پشتش همیشه خوانا بمونه) */
 html:not(.dark) .numeral-outline {
-  -webkit-text-stroke: 2px #B0AAA0;
+  -webkit-text-stroke: 2px #8C8470;
 }
 
 /* skeleton shimmer — dark */
 @keyframes shimmer {
-  0%   { background-position: -600px 0; }
-  100% { background-position:  600px 0; }
+  0% {
+    background-position: -600px 0;
+  }
+
+  100% {
+    background-position: 600px 0;
+  }
 }
+
 .skeleton {
   background: linear-gradient(90deg, #16151B 25%, #2A2830 50%, #16151B 75%);
   background-size: 600px 100%;

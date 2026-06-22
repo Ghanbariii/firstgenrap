@@ -7,6 +7,7 @@ import Chart from "./pages/Chart.jsx";
 import Articles from "./pages/Articles.jsx";
 import ArticleDetail from "./pages/ArticleDetail.jsx";
 import ArtistProfile from "./pages/ArtistProfile.jsx";
+import Artists from "./pages/Artists.jsx";
 import About from "./pages/About.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
@@ -56,6 +57,7 @@ export default function App() {
           />
           <Route path="/about" element={<About dark={dark} />} />
           <Route path="*" element={<NotFound dark={dark} />} />
+          <Route path="/artists" element={<Artists dark={dark} />} />
         </Routes>
       </main>
       <Footer dark={dark} />

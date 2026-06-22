@@ -21,6 +21,9 @@ export default {
         "light-line": "#C8BFB0", // خط تیره‌تر
         "light-ink": "#1A1610",
         "light-muted": "#5A5248",
+        "light-accent": "#D90429", // قرمز اصلی (هاور / نزولی) — معادل heat در دارک‌مود
+        "light-warning": "#CA8A04", // زرد/کهربایی (برچسب NEW) — معادل tape در دارک‌مود
+        "light-success": "#16A34A", // سبز (صعودی) — معادل acid در دارک‌مود
       },
       fontFamily: {
         title: ["Estedad", "sans-serif"],

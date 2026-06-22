@@ -37,7 +37,7 @@ export default function Footer({ dark = true }) {
               منابع
             </p>
             <ul className="space-y-3">
-              {[['آرشیو آرتیست‌ها', '/chart'], ['آلبوم‌ها', '/chart'], ['مصاحبه‌ها', '/articles'], ['تماس با ما', '/about']].map(([label, to]) => (
+              {[['آرشیو آرتیست‌ها', '/artists'], ['آلبوم‌ها', '/chart'], ['مصاحبه‌ها', '/articles'], ['تماس با ما', '/about']].map(([label, to]) => (
                 <li key={label}>
                   <Link to={to} className={`font-body text-sm transition-colors ${muted}`}>{label}</Link>
                 </li>

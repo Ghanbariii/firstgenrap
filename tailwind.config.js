@@ -1,9 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
+        // Dark mode
         bg: "#0B0B0D",
         surface: "#16151B",
         line: "#2A2830",
@@ -12,18 +14,20 @@ export default {
         heat: "#FF3D6E",
         acid: "#C8FF4D",
         tape: "#FFD23F",
+        // Light mode
+        "light-bg": "#D9D3C7", // بژ تیره
+        "light-surface": "#E8E1D6", // کِرِم میانه
+        "light-surface2": "#C8BFB0", // خاکستری گرم تیره
+        "light-line": "#C8BFB0", // خط تیره‌تر
+        "light-ink": "#1A1610",
+        "light-muted": "#5A5248",
       },
       fontFamily: {
-        // Hero Title → Estedad ExtraBold (800)
         title: ["Estedad", "sans-serif"],
-        // Section Title → Estedad Bold (700)
         subtitle: ["Estedad", "sans-serif"],
-        // Card Title / Paragraph / Caption → Peyda
         body: ["Peyda", "sans-serif"],
         caption: ["Peyda", "sans-serif"],
-        // اعداد بزرگ (01, 02...)
         numeral: ['"Bebas Neue"', "sans-serif"],
-        // متن انگلیسی
         en: ['"Space Grotesk"', "sans-serif"],
       },
       fontWeight: {

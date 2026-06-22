@@ -1,84 +1,69 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 
-export default function Footer() {
-  return (
-    <footer className="border-t border-line bg-surface mt-8">
-      <div className="mx-auto max-w-5xl px-5 py-6">
-        <div className="grid grid-cols-4 gap-8 items-start">
+export default function Footer({ dark = true }) {
+  const bg      = dark ? 'bg-surface border-line'       : 'bg-light-surface border-light-line'
+  const heading = dark ? 'text-acid'                    : 'text-light-accent'
+  const muted   = dark ? 'text-muted hover:text-acid'   : 'text-light-muted hover:text-light-accent'
+  const copy    = dark ? 'text-muted border-line'        : 'text-light-muted border-light-line'
+  const divider = dark ? 'border-line'                  : 'border-light-line'
 
-          {/* ستون ۱ — لوگو (وسط‌چین) */}
-          <div className="text-center">
-            <Logo size="md" withSubtitle />
-            <p className="mt-3 font-body text-xs text-muted">
+  return (
+    <footer className={`border-t mt-8 ${bg}`}>
+      <div className="mx-auto max-w-5xl px-5 py-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 items-start">
+          <div className="text-center col-span-2 md:col-span-1">
+            <Logo size="md" withSubtitle dark={dark} />
+            <p className={`mt-3 font-body text-xs ${dark ? 'text-muted' : 'text-light-muted'}`}>
               صدای مستقل رپ فارسی
             </p>
           </div>
 
-          {/* ستون ۲ — دسترسی سریع */}
           <div className="text-right">
-            <p className="mb-4 text-sm text-acid" style={{ fontFamily: 'Estedad', fontWeight: 700 }}>
+            <p className={`mb-4 text-sm ${heading}`} style={{ fontFamily: 'Estedad', fontWeight: 700 }}>
               دسترسی سریع
             </p>
             <ul className="space-y-3">
-              {[
-                { to: '/', label: 'خانه' },
-                { to: '/chart', label: 'چارت' },
-                { to: '/articles', label: 'اخبار' },
-                { to: '/about', label: 'درباره ما' },
-              ].map(({ to, label }) => (
+              {[['/', 'خانه'], ['/chart', 'چارت'], ['/articles', 'اخبار'], ['/about', 'درباره ما']].map(([to, label]) => (
                 <li key={to}>
-                  <Link to={to} className="font-body text-sm text-muted hover:text-acid transition-colors">
-                    {label}
-                  </Link>
+                  <Link to={to} className={`font-body text-sm transition-colors ${muted}`}>{label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* ستون ۳ — منابع */}
           <div className="text-right">
-            <p className="mb-4 text-sm text-acid" style={{ fontFamily: 'Estedad', fontWeight: 700 }}>
+            <p className={`mb-4 text-sm ${heading}`} style={{ fontFamily: 'Estedad', fontWeight: 700 }}>
               منابع
             </p>
             <ul className="space-y-3">
-              {[
-                { to: '/chart', label: 'آرشیو آرتیست‌ها' },
-                { to: '/chart', label: 'آلبوم‌ها' },
-                { to: '/articles', label: 'مصاحبه‌ها' },
-                { to: '/about', label: 'تماس با ما' },
-              ].map(({ to, label }) => (
+              {[['آرشیو آرتیست‌ها', '/chart'], ['آلبوم‌ها', '/chart'], ['مصاحبه‌ها', '/articles'], ['تماس با ما', '/about']].map(([label, to]) => (
                 <li key={label}>
-                  <Link to={to} className="font-body text-sm text-muted hover:text-acid transition-colors">
-                    {label}
-                  </Link>
+                  <Link to={to} className={`font-body text-sm transition-colors ${muted}`}>{label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* ستون ۴ — ارتباط با ما (خط عمودی + وسط‌چین) */}
-          <div className="text-center border-r border-line pr-8">
-            <p className="mb-4 text-sm text-acid" style={{ fontFamily: 'Estedad', fontWeight: 700 }}>
+          <div className={`text-center md:text-center col-span-2 md:col-span-1 border-t md:border-t-0 md:border-r pt-6 md:pt-0 mt-2 md:mt-0 md:pr-8 ${divider}`}>
+            <p className={`mb-4 text-sm ${heading}`} style={{ fontFamily: 'Estedad', fontWeight: 700 }}>
               ارتباط با ما
             </p>
             <ul className="space-y-3">
               <li>
-                <a href="mailto:firstgenrap@gmail.com" className="font-body text-sm text-muted hover:text-acid transition-colors">
+                <a href="mailto:firstgenrap@gmail.com" className={`font-body text-sm transition-colors ${muted}`}>
                   firstgenrap@gmail.com
                 </a>
               </li>
               <li>
-                <span className="font-body text-sm text-muted">تهران، ایران</span>
+                <span className={`font-body text-sm ${dark ? 'text-muted' : 'text-light-muted'}`}>تهران، ایران</span>
               </li>
             </ul>
           </div>
-
         </div>
 
-        {/* کپی‌رایت */}
-        <div className="mt-6 border-t border-line pt-4 text-center">
-          <p className="font-mono text-xs text-muted" dir="ltr">
+        <div className={`mt-6 border-t pt-4 text-center ${copy}`}>
+          <p className="font-en text-xs" dir="ltr">
             © {new Date().getFullYear()} FirstGenRap. All Rights Reserved.
           </p>
         </div>

@@ -7,15 +7,16 @@ html {
 }
 
 body {
-  font-family: 'Vazirmatn', sans-serif;
+  font-family: 'Peyda', 'Vazirmatn', sans-serif;
 }
 
-
-
-/* visible keyboard focus everywhere */
 :focus-visible {
-  outline: 2px solid theme('colors.acid');
+  outline: 2px solid #C8FF4D;
   outline-offset: 2px;
+}
+
+html:not(.dark) :focus-visible {
+  outline-color: #D90429;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -25,30 +26,47 @@ body {
   }
 }
 
-/* caution-tape divider — signature motif, used sparingly */
+/* caution-tape divider — dark mode */
 .tape-divider {
   height: 6px;
   background: repeating-linear-gradient(
     -45deg,
-    theme('colors.tape') 0 10px,
-    theme('colors.bg') 10px 20px
+    #FFD23F 0 10px,
+    #0B0B0D 10px 20px
   );
 }
 
-/* outlined numeral used for big background rank marks */
+/* light mode: solid red line */
+html:not(.dark) .tape-divider {
+  background: #D90429;
+  height: 3px;
+}
+
+/* outlined numeral — dark */
 .numeral-outline {
-  -webkit-text-stroke: 2px theme('colors.line');
+  -webkit-text-stroke: 2px #5A5468;
   color: transparent;
 }
 
-/* skeleton shimmer */
+/* outlined numeral — light */
+html:not(.dark) .numeral-outline {
+  -webkit-text-stroke: 2px #B0AAA0;
+}
+
+/* skeleton shimmer — dark */
 @keyframes shimmer {
-  0% { background-position: -600px 0; }
-  100% { background-position: 600px 0; }
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
 }
 .skeleton {
   background: linear-gradient(90deg, #16151B 25%, #2A2830 50%, #16151B 75%);
   background-size: 600px 100%;
   animation: shimmer 1.4s infinite linear;
   border-radius: 4px;
+}
+
+/* skeleton shimmer — light */
+html:not(.dark) .skeleton {
+  background: linear-gradient(90deg, #F1F3F5 25%, #E5E7EB 50%, #F1F3F5 75%);
+  background-size: 600px 100%;
 }

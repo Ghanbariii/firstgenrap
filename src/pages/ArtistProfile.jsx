@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getArtistBySlug } from '../lib/contentful.js'
 
-// آیکون اینستاگرام
 function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
@@ -11,7 +10,6 @@ function InstagramIcon() {
   )
 }
 
-// آیکون اسپاتیفای
 function SpotifyIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
@@ -20,10 +18,21 @@ function SpotifyIcon() {
   )
 }
 
-export default function ArtistProfile() {
+export default function ArtistProfile({ dark = true }) {
   const { slug } = useParams()
   const [artist, setArtist] = useState(null)
   const [loading, setLoading] = useState(true)
+
+  const ink    = dark ? 'text-ink'          : 'text-light-ink'
+  const muted  = dark ? 'text-muted'        : 'text-light-muted'
+  const accent = dark ? 'text-acid'         : 'text-light-accent'
+  const border = dark ? 'border-line'       : 'border-light-line'
+  const bg     = dark ? 'bg-surface'        : 'bg-light-surface'
+  const heroBg = dark ? 'from-bg via-bg/30' : 'from-black/80 via-black/25'
+  const tagColor   = dark ? 'text-tape'     : 'text-light-warning'
+  const hoverAccent = dark
+    ? 'hover:border-acid hover:text-acid'
+    : 'hover:border-light-accent hover:text-light-accent'
 
   useEffect(() => {
     setLoading(true)
@@ -36,11 +45,10 @@ export default function ArtistProfile() {
   if (loading) {
     return (
       <div>
-        {/* hero skeleton */}
-        <div className="skeleton h-72 w-full sm:h-96 opacity-60" />
-        <div className="mx-auto max-w-4xl px-5 py-10 space-y-4">
+        <div className="skeleton h-56 w-full sm:h-72 md:h-96 opacity-60" />
+        <div className="mx-auto max-w-4xl px-4 sm:px-5 py-8 sm:py-10 space-y-4">
           <div className="skeleton h-3 w-20" />
-          <div className="skeleton h-8 w-48" />
+          <div className="skeleton h-7 sm:h-8 w-48" />
           <div className="skeleton h-4 w-full" />
           <div className="skeleton h-4 w-5/6" />
           <div className="skeleton h-4 w-4/6" />
@@ -55,16 +63,15 @@ export default function ArtistProfile() {
 
   if (!artist) {
     return (
-      <div className="mx-auto max-w-3xl px-5 py-12 text-center">
-        <p className="font-body text-muted">این آرتیست پیدا نشد.</p>
-        <Link to="/chart" className="mt-3 inline-block font-mono text-sm text-acid">
+      <div className="mx-auto max-w-3xl px-4 sm:px-5 py-8 sm:py-12 text-center">
+        <p className={`font-body text-sm sm:text-base ${muted}`}>این آرتیست پیدا نشد.</p>
+        <Link to="/chart" className={`mt-3 inline-block font-mono text-sm ${accent}`}>
           بازگشت به چارت
         </Link>
       </div>
     )
   }
 
-  // اطلاعات متادیتا — اگه فیلد توی Contentful نبود نمایش داده نمیشه
   const meta = [
     artist.genre && { label: artist.genre },
     artist.activeFrom && { label: `فعال از ${artist.activeFrom}` },
@@ -79,7 +86,7 @@ export default function ArtistProfile() {
   return (
     <div>
       {/* Hero */}
-      <div className="relative h-72 w-full overflow-hidden bg-surface sm:h-96">
+      <div className={`relative h-56 w-full overflow-hidden ${bg} sm:h-72 md:h-96`}>
         {artist.photo && (
           <img
             src={artist.photo}
@@ -87,21 +94,21 @@ export default function ArtistProfile() {
             className="h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
-        <div className="absolute bottom-0 right-0 p-6 pr-16 sm:p-10 sm:pr-32">
-          <p className="font-mono text-xs uppercase tracking-wide2 text-tape">
+        <div className={`absolute inset-0 bg-gradient-to-t ${heroBg} to-transparent`} />
+        <div className="absolute bottom-0 right-0 p-4 pr-10 sm:p-8 sm:pr-20 md:p-10 md:pr-32">
+          <p className={`font-mono text-[10px] sm:text-xs uppercase tracking-wide2 ${tagColor}`}>
             آرتیست
           </p>
           <div className="flex items-center gap-2">
             <h1
-              className="text-4xl text-ink drop-shadow-lg sm:text-6xl"
+              className="text-2xl text-white drop-shadow-lg sm:text-4xl md:text-6xl"
               style={{ fontFamily: 'Estedad', fontWeight: 800 }}
             >
               {artist.name}
             </h1>
             <svg
               viewBox="0 0 24 24"
-              className="h-7 w-7 flex-none drop-shadow sm:h-9 sm:w-9"
+              className="h-5 w-5 flex-none drop-shadow sm:h-7 sm:w-7 md:h-9 md:w-9"
               aria-label="آرتیست تأیید‌شده"
             >
               <polygon
@@ -121,12 +128,11 @@ export default function ArtistProfile() {
             </svg>
           </div>
 
-          {/* متادیتا زیر اسم */}
           {meta.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
               {meta.map((m, i) => (
-                <span key={i} className="font-mono text-xs text-muted">
-                  {i > 0 && <span className="ml-3 text-line">|</span>}
+                <span key={i} className="font-mono text-[10px] sm:text-xs text-white/60">
+                  {i > 0 && <span className="ml-3 text-white/20">|</span>}
                   {m.label}
                 </span>
               ))}
@@ -136,26 +142,23 @@ export default function ArtistProfile() {
       </div>
 
       {/* بدنه */}
-      <div className="mx-auto max-w-4xl px-5 py-10">
-        {/* بیوگرافی */}
+      <div className="mx-auto max-w-4xl px-4 sm:px-5 py-8 sm:py-10">
         {artist.bio && (
           <p
-            className="whitespace-pre-line font-body text-ink"
-            style={{ fontSize: '18px', lineHeight: '1.8' }}
+            className={`whitespace-pre-line font-body text-base sm:text-[18px] leading-7 sm:leading-[1.8] ${ink}`}
           >
             {artist.bio}
           </p>
         )}
 
-        {/* لینک‌های اجتماعی */}
         {(artist.instagramUrl || artist.spotifyUrl) && (
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
             {artist.instagramUrl && (
               <a
                 href={artist.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-mono text-sm text-ink transition-colors hover:border-acid hover:text-acid"
+                className={`flex items-center gap-2 rounded-full border ${border} ${bg} px-4 py-2 font-mono text-sm ${ink} transition-colors ${hoverAccent}`}
               >
                 <InstagramIcon />
                 اینستاگرام
@@ -166,7 +169,7 @@ export default function ArtistProfile() {
                 href={artist.spotifyUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-mono text-sm text-ink transition-colors hover:border-acid hover:text-acid"
+                className={`flex items-center gap-2 rounded-full border ${border} ${bg} px-4 py-2 font-mono text-sm ${ink} transition-colors ${hoverAccent}`}
               >
                 <SpotifyIcon />
                 اسپاتیفای

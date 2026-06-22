@@ -28,7 +28,7 @@ export default function ArtistProfile({ dark = true }) {
   const accent = dark ? 'text-acid'         : 'text-light-accent'
   const border = dark ? 'border-line'       : 'border-light-line'
   const bg     = dark ? 'bg-surface'        : 'bg-light-surface'
-  const heroBg = dark ? 'from-bg via-bg/30' : 'from-black/80 via-black/25'
+  const heroBg = dark ? 'from-bg via-bg/30' : 'from-white via-white/40'
   const tagColor   = dark ? 'text-tape'     : 'text-light-warning'
   const hoverAccent = dark
     ? 'hover:border-acid hover:text-acid'
@@ -101,7 +101,7 @@ export default function ArtistProfile({ dark = true }) {
           </p>
           <div className="flex items-center gap-2">
             <h1
-              className="text-2xl text-white drop-shadow-lg sm:text-4xl md:text-6xl"
+              className={`text-2xl drop-shadow-lg sm:text-4xl md:text-6xl ${dark ? 'text-white' : 'text-light-ink'}`}
               style={{ fontFamily: 'Estedad', fontWeight: 800 }}
             >
               {artist.name}
@@ -131,8 +131,8 @@ export default function ArtistProfile({ dark = true }) {
           {meta.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
               {meta.map((m, i) => (
-                <span key={i} className="font-mono text-[10px] sm:text-xs text-white/60">
-                  {i > 0 && <span className="ml-3 text-white/20">|</span>}
+                <span key={i} className={`font-mono text-[10px] sm:text-xs ${dark ? 'text-white/60' : 'text-light-ink/60'}`}>
+                  {i > 0 && <span className={dark ? 'ml-3 text-white/20' : 'ml-3 text-light-ink/20'}>|</span>}
                   {m.label}
                 </span>
               ))}

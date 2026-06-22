@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ChartRow from "../components/ChartRow.jsx";
 import ArticleCard from "../components/ArticleCard.jsx";
+import TrendingBar from "../components/TrendingBar.jsx";
 import { getChartEntries, getArticles } from "../lib/contentful.js";
 
 export default function Home({ dark = true }) {
@@ -28,6 +29,7 @@ export default function Home({ dark = true }) {
 
   return (
     <div>
+      <TrendingBar dark={dark} />
       <section className={`relative overflow-hidden border-b ${sectionBg}`}>
         {/* کاور رتبه‌ی اول، به‌صورت پس‌زمینه‌ی محو پشت هیرو */}
         {!loading && topThree[0]?.coverImage && (

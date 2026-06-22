@@ -94,6 +94,75 @@ export async function getArtists(limit = 100) {
   }));
 }
 
+// نوار «ترندینگ» بالای صفحه‌ی اصلی — کاملاً خودکار، بدون نیاز به ثبت دستی
+// منابع: بیشترین صعود در چارت این هفته، جدیدترین آرتیست اضافه‌شده، جدیدترین خبر
+export async function getTrendingItems(limit = 5) {
+  const [chartRes, artistsRes, articlesRes] = await Promise.all([
+    client.getEntries({
+      content_type: "chartEntry",
+      order: "fields.rank",
+      limit: 50,
+    }),
+    client.getEntries({
+      content_type: "artist",
+      order: "-sys.createdAt",
+      limit: 3,
+    }),
+    client.getEntries({
+      content_type: "article",
+      order: "-fields.publishedDate",
+      limit: 3,
+    }),
+  ]);
+
+  const items = [];
+
+  // بیشترین صعود توی چارت این هفته
+  const biggestJump = chartRes.items
+    .filter((i) => i.fields.previousRank != null)
+    .map((i) => ({
+      title: i.fields.title,
+      diff: i.fields.previousRank - i.fields.rank,
+    }))
+    .filter((i) => i.diff > 0)
+    .sort((a, b) => b.diff - a.diff)[0];
+
+  if (biggestJump) {
+    items.push({
+      tag: biggestJump.title,
+      detail: `${biggestJump.diff} پله صعود در چارت`,
+    });
+  }
+
+  // تازه‌ترین آهنگ‌های NEW توی چارت (بدون previousRank)
+  const freshEntry = chartRes.items.find((i) => i.fields.previousRank == null);
+  if (freshEntry) {
+    items.push({
+      tag: freshEntry.fields.title,
+      detail: "تازه وارد چارت شده",
+    });
+  }
+
+  // جدیدترین آرتیست‌های اضافه‌شده
+  artistsRes.items.forEach((item) => {
+    items.push({
+      tag: item.fields.name,
+      detail: "آرتیست جدید اضافه شد",
+    });
+  });
+
+  // جدیدترین خبر/مقاله
+  const newestArticle = articlesRes.items[0];
+  if (newestArticle) {
+    items.push({
+      tag: newestArticle.fields.title,
+      detail: "تازه‌ترین خبر",
+    });
+  }
+
+  return items.slice(0, limit);
+}
+
 export async function getArtistBySlug(slug) {
   const res = await client.getEntries({
     content_type: "artist",

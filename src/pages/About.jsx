@@ -206,7 +206,7 @@ export default function About({ dark = true }) {
       {/* هیرو */}
       <section className="relative flex h-[22rem] sm:h-[28rem] md:h-[34rem] items-end overflow-hidden border-b border-line">
         <img
-          src="/public/about-hero.png"
+          src="/about-hero.png"
           alt="تهران"
           className="absolute inset-0 h-full w-full object-cover"
         />
